@@ -1,0 +1,187 @@
+/* style.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial;
+    background: #5ec0ff;
+}
+
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    font-size: 2rem;
+}
+
+#hud {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 25px;
+    color: white;
+    font-size: 22px;
+    z-index: 100;
+    text-shadow: 2px 2px 5px black;
+}
+
+#game {
+    position: relative;
+    width: 3000px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#sky {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(#5ec0ff, #dff7ff);
+}
+
+#player {
+    position: absolute;
+    width: 55px;
+    height: 70px;
+    background: red;
+    border-radius: 10px;
+    left: 100px;
+    top: 100px;
+    z-index: 5;
+    transition: transform .1s;
+}
+
+.platform {
+    position: absolute;
+    height: 30px;
+    background: #8b4513;
+    border: 5px solid #5a2c00;
+    border-radius: 5px;
+}
+
+.ground {
+    width: 3000px;
+    left: 0;
+    top: 92vh;
+}
+
+.coin {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: gold;
+    border-radius: 50%;
+    animation: coinSpin .8s linear infinite;
+    box-shadow: 0 0 10px yellow;
+}
+
+@keyframes coinSpin {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(.6);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.enemy {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: brown;
+    border-radius: 10px;
+    top: 85vh;
+    animation: enemyMove 2s infinite alternate;
+}
+
+@keyframes enemyMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(120px);
+    }
+}
+
+#flag {
+    position: absolute;
+    width: 20px;
+    height: 220px;
+    background: white;
+    right: 120px;
+    top: 55vh;
+}
+
+#flag::after {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 50px;
+    background: red;
+    left: 20px;
+    top: 0;
+}
+
+#gameOverScreen,
+#winScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    z-index: 999;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+#mobileControls {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    z-index: 500;
+}
+
+#mobileControls button {
+    width: 70px;
+    height: 70px;
+    font-size: 30px;
+    background: white;
+}
+
+@media(min-width:900px) {
+    #mobileControls {
+        display: none;
+    }
+}
